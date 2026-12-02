@@ -17,7 +17,15 @@ Every Instagram post gets its own destination link, shown as a grid on your own 
 | Instagram data | Graph API, polled by a Cron Trigger |
 
 The apex domain terminates at Cloudflare, so the app is attached as a Worker route on
-`yourdomain.com/links*`.
+`kind365.app/links*`. The apex itself stays with the `kind365-site` Worker.
+
+### Why the base path matters
+
+Next serves its assets from `/_next/...`. The Worker route only covers `kind365.app/links*`, so
+without a base path every stylesheet and script request would fall through to the main kind365
+site and the page would render unstyled. The app therefore sets `basePath: "/links"` in
+`next.config.ts`, which moves the assets to `/links/_next/...` and the API routes to
+`/links/api/...` — all inside the route.
 
 ## One-time setup
 
@@ -70,12 +78,11 @@ key would take the whole admin page down.
 ## Deploy
 
 ```bash
-npm run opennext:build
 npm run opennext:deploy
 ```
 
-Then attach the Worker to the domain in the Cloudflare dashboard: **Workers & Pages → your
-worker → Settings → Routes → Add a route** for `yourdomain.com/links*`.
+That builds and deploys in one step. The `account_id` and the `kind365.app/links*` route are
+already in `wrangler.jsonc`.
 
 The Cron Trigger (`0 6 * * *`) is declared in `wrangler.jsonc` and runs the sync once a day. The
 OpenNext worker only exports `fetch`, so `worker/index.ts` wraps it and adds the `scheduled`
@@ -122,17 +129,18 @@ version that works. Remove the pin only once the adapter patches the new path.
 ```
 src/
   app/
-    links/page.tsx          public grid
-    links/admin/            admin gallery (sign-in + cards)
-    api/posts/              read posts (admin)
-    api/posts/[id]/         update the destination, visibility, order (admin)
-    api/sync/               run a sync (admin)
+    page.tsx               public grid            -> /links
+    admin/                 admin gallery          -> /links/admin
+    api/posts/             read posts (admin)     -> /links/api/posts
+    api/posts/[id]/        update the destination  -> /links/api/posts/:id
+    api/sync/              run a sync (admin)     -> /links/api/sync
   lib/
-    instagram.ts            Graph API client and tile-image resolution
-    sync.ts                 the one sync path used by the cron and the button
-    urls.ts                 destination validation and the domain shown publicly
-    posts.ts                the post shape and the owner/sync field split
-    data.ts                 reading posts for the grid and the panel
-    firebase/               REST access: token, firestore, storage, auth
-worker/index.ts            the Worker wrapper that adds the Cron Trigger
+    base-path.ts           the /links mount point
+    instagram.ts           Graph API client and tile-image resolution
+    sync.ts                the one sync path used by the cron and the button
+    urls.ts                destination validation and the domain shown publicly
+    posts.ts               the post shape and the owner/sync field split
+    data.ts                reading posts for the grid and the panel
+    firebase/              REST access: token, firestore, storage, auth
+worker/index.ts           the Worker wrapper that adds the Cron Trigger
 ```

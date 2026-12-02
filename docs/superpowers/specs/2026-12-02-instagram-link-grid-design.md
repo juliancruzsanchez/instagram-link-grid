@@ -48,8 +48,8 @@ Module boundaries (each with one responsibility, independently testable):
 ```
 src/
   app/
-    links/page.tsx            public grid (server component)
-    links/admin/page.tsx      admin gallery (server component)
+    page.tsx                 public grid (server component)      -> /links
+    admin/page.tsx           admin gallery (server component)    -> /links/admin
     api/sync/route.ts         POST -> runInstagramSync()
     api/posts/[id]/route.ts   PATCH -> updatePostFields()
   lib/

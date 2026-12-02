@@ -19,6 +19,7 @@
 - The owner may write only: `targetUrl`, `visible`, `order`.
 - No server-side image resizing (`sharp` cannot run on Workers). The tile is Instagram's `thumbnail_url`.
 - Stories are excluded from the grid.
+- The app is mounted with `basePath: "/links"`, so assets and API routes live under the Worker route.
 - `next` is pinned to **16.4.5**: 16.5 uses `getMiddlewareConfig`, whose dynamic `require()` of `functions-config-manifest.json` is not patched by `@opennextjs/cloudflare@1.20.19` and answers 500 on every route.
 - The browser never reads `NEXT_PUBLIC_*`: the server reads the public Firebase config and passes it to the admin panel as props. Next 16 does not reliably inline those variables into the client bundle, and a missing API key crashes the page.
 
@@ -68,7 +69,7 @@
 
 ### Task 5: Public grid
 
-**Files:** `src/app/links/page.tsx`, `src/components/PostCard.tsx`, `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`
+**Files:** `src/app/page.tsx`, `src/components/PostCard.tsx`, `src/app/globals.css`, `src/app/layout.tsx`, `next.config.ts` (basePath `/links`)
 
 - [x] Server-rendered grid, 4/3/2 columns, tile = image + destination domain, whole tile is one link with `target="_blank" rel="noopener noreferrer"`.
 - [x] Posts with no destination or `visible: false` are not rendered.
@@ -77,7 +78,7 @@
 
 ### Task 6: Admin panel and API
 
-**Files:** `src/app/links/admin/page.tsx`, `src/app/links/admin/AdminGallery.tsx`, `src/app/api/posts/route.ts`, `src/app/api/posts/[id]/route.ts`, `src/app/api/sync/route.ts`, `src/lib/firebase/client.ts`
+**Files:** `src/app/admin/page.tsx`, `src/app/admin/AdminGallery.tsx`, `src/app/api/posts/route.ts`, `src/app/api/posts/[id]/route.ts`, `src/app/api/sync/route.ts`, `src/lib/firebase/client.ts`, `src/lib/base-path.ts`
 
 - [x] Card gallery: image, caption, date, URL field saving on blur/Enter, state badge, `···` menu (hide/show, copy link, open the Instagram post).
 - [x] Filter chips (all / needs a link / hidden), counts, "Sync now", sign out.
