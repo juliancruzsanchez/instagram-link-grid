@@ -180,8 +180,8 @@ export default function AdminGallery({
       <div className="login">
         <h1 style={{ fontSize: 15, margin: 0 }}>Admin</h1>
         <p className="note">
-          Firebase is not configured for this deployment. Set the NEXT_PUBLIC_FIREBASE_* values in
-          wrangler.jsonc and the ADMIN_EMAIL secret, then rebuild.
+          Firebase is not configured for this deployment. Set FIREBASE_API_KEY, FIREBASE_AUTH_DOMAIN
+          and FIREBASE_PROJECT_ID in wrangler.jsonc, add the ADMIN_EMAIL secret, then rebuild.
         </p>
       </div>
     );

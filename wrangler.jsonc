@@ -4,6 +4,7 @@
   // (worker/index.ts) adds the Cron Trigger handler.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "instagram-link-grid",
+  "account_id": "a2c067ec12feb970bb22878e6fa9e5b5",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
@@ -12,6 +13,12 @@
     "directory": ".open-next/assets"
   },
   "observability": { "enabled": true },
+  "routes": [
+    {
+      "pattern": "kind365.app/links*",
+      "zone_name": "kind365.app"
+    }
+  ],
   "triggers": {
     "crons": ["0 6 * * *"]
   },

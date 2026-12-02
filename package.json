@@ -8,7 +8,7 @@
     "build": "next build",
     "preview": "next build && wrangler dev",
     "opennext:build": "opennextjs-cloudflare build",
-    "opennext:deploy": "opennextjs-cloudflare deploy",
+    "opennext:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "test": "vitest run",
     "test:watch": "vitest",
     "seed:admin": "node scripts/seed-admin.mjs",
