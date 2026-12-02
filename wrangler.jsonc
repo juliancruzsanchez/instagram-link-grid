@@ -1,0 +1,24 @@
+{
+  // Cloudflare Worker for the Next.js app.
+  // The generated OpenNext worker exports only "fetch", so a thin wrapper
+  // (worker/index.ts) adds the Cron Trigger handler.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "instagram-link-grid",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "observability": { "enabled": true },
+  "triggers": {
+    "crons": ["0 6 * * *"]
+  },
+  "vars": {
+    "FIREBASE_API_KEY": "",
+    "FIREBASE_AUTH_DOMAIN": "",
+    "FIREBASE_PROJECT_ID": "",
+    "MOCK_ADMIN": ""
+  }
+}

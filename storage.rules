@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Grid images are public: they are the tiles visitors load.
+    match /posts/{postId}.jpg {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.env
+.env.*
+!.env.example
+.superpowers/
+coverage/
+*.log
+mockups/
+.resp.html
+.build.log
+.install.log
+.wrangler-dev.log
+tsconfig.tsbuildinfo
+tsconfig.worker.tsbuildinfo
